@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriPulse — Diet & Fitness Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0d14;
+    --surface: #111520;
+    --surface2: #161b28;
+    --surface3: #1e2535;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0f2f7;
+    --muted: #8892a4;
+    --accent: #4ade80;
+    --accent2: #22d3ee;
+    --accent3: #a78bfa;
+    --accent4: #fb923c;
+    --danger: #f87171;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --glow: 0 0 40px rgba(74,222,128,0.08);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0;
+    background: rgba(10,13,20,0.9);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+  .logo {
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+  .logo span { color: var(--accent); }
+  .badge-nav {
+    font-size: 11px;
+    background: rgba(74,222,128,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(74,222,128,0.25);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(74,222,128,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 1rem;
+  }
+  .hero h1 .hl { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    font-weight: 300;
+  }
+
+  /* ── FORM CARD ── */
+  .form-wrap {
+    max-width: 860px;
+    margin: 0 auto 4rem;
+    padding: 0 1.5rem;
+  }
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+  }
+  .form-section-title {
+    font-family: var(--font-head);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  input, select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    padding: 0.65rem 0.9rem;
+    font-family: var(--font-body);
+    font-size: 14px;
+    width: 100%;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(74,222,128,0.1);
+  }
+  select option { background: var(--surface2); }
+
+  .bmi-live {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 0.5rem;
+  }
+  .bmi-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    background: rgba(74,222,128,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(74,222,128,0.2);
+    display: none;
+  }
+
+  /* Goal cards */
+  .goal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+  .goal-card {
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .goal-card:hover { border-color: var(--border2); background: var(--surface3); }
+  .goal-card.selected { border-color: var(--accent); background: rgba(74,222,128,0.06); }
+  .goal-card .icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+  .goal-card .goal-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .goal-card .goal-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Condition checkboxes */
+  .condition-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .cond-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .cond-pill:hover { border-color: var(--border2); }
+  .cond-pill.active {
+    background: rgba(167,139,250,0.12);
+    border-color: var(--accent3);
+    color: var(--accent3);
+  }
+  .cond-pill input[type=checkbox] { display: none; }
+
+  /* Sliders */
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .slider-label { font-size: 13px; color: var(--muted); min-width: 100px; }
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--surface3);
+    height: 4px;
+    border-radius: 4px;
+    flex: 1;
+    border: none;
+    padding: 0;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 3px solid var(--bg);
+  }
+  .slider-val {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* Submit */
+  .btn-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--accent);
+    color: #0a0d14;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-submit:hover { background: #22c55e; transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .btn-submit .spinner {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(0,0,0,0.3);
+    border-top-color: #000;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+    display: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .error-msg {
+    background: rgba(248,113,113,0.1);
+    border: 1px solid rgba(248,113,113,0.3);
+    border-radius: var(--radius-sm);
+    color: var(--danger);
+    padding: 0.8rem 1rem;
+    font-size: 14px;
+    margin-top: 1rem;
+    display: none;
+  }
+
+  /* ── RESULTS SECTION ── */
+  #results { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 5rem; display: none; }
+
+  .results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .results-header h2 {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+  .score-badge {
+    background: rgba(74,222,128,0.1);
+    border: 1px solid rgba(74,222,128,0.25);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.4rem;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 0.55rem 1rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--surface3);
+    color: var(--text);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Metric cards */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+  }
+  .metric-card .m-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .metric-card .m-value {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text);
+  }
+  .metric-card .m-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+  .metric-card.accent { border-color: rgba(74,222,128,0.25); }
+  .metric-card.accent .m-value { color: var(--accent); }
+  .metric-card.blue { border-color: rgba(34,211,238,0.25); }
+  .metric-card.blue .m-value { color: var(--accent2); }
+  .metric-card.purple { border-color: rgba(167,139,250,0.25); }
+  .metric-card.purple .m-value { color: var(--accent3); }
+  .metric-card.orange { border-color: rgba(251,146,60,0.25); }
+  .metric-card.orange .m-value { color: var(--accent4); }
+
+  /* Macro bar */
+  .macro-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .macro-title {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+  .macro-bar-wrap { margin-bottom: 0.8rem; }
+  .macro-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 0.3rem;
+    color: var(--muted);
+  }
+  .macro-bar-label span:last-child { color: var(--text); font-weight: 500; }
+  .macro-bar {
+    height: 6px;
+    background: var(--surface3);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .macro-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.8s ease;
+  }
+  .bar-protein { background: var(--accent); }
+  .bar-fat { background: var(--accent4); }
+  .bar-carbs { background: var(--accent2); }
+
+  /* Food grid */
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+  .food-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    transition: border-color 0.2s;
+  }
+  .food-card:hover { border-color: var(--border2); }
+  .food-name { font-weight: 600; font-size: 14px; margin-bottom: 0.3rem; }
+  .food-measure { font-size: 12px; color: var(--muted); margin-bottom: 0.5rem; }
+  .food-macros { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .macro-pill {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+  .pill-cal { background: rgba(251,146,60,0.12); color: var(--accent4); }
+  .pill-prot { background: rgba(74,222,128,0.12); color: var(--accent); }
+  .pill-carb { background: rgba(34,211,238,0.12); color: var(--accent2); }
+  .food-cat {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 0.5rem;
+  }
+
+  /* Meal plan */
+  .meal-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .meal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+  }
+  .meal-name {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  .meal-item {
+    font-size: 13px;
+    color: var(--text);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .meal-item:last-child { border-bottom: none; }
+
+  /* Workout cards */
+  .workout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+  .workout-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    transition: all 0.2s;
+  }
+  .workout-card:hover { border-color: rgba(74,222,128,0.3); transform: translateY(-1px); }
+  .w-name { font-weight: 600; font-size: 14px; margin-bottom: 0.4rem; }
+  .w-cat {
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.8rem;
+  }
+  .w-stats { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .w-stat {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+  }
+  .w-stat strong { color: var(--text); }
+
+  /* Weekly schedule */
+  .weekly-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 2rem;
+  }
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-align: center;
+  }
+  .day-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .day-activity { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  /* Steps counter */
+  .steps-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .steps-number {
+    font-family: var(--font-head);
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .steps-desc { color: var(--muted); font-size: 14px; }
+
+  /* Lifestyle */
+  .lifestyle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .tips-list { list-style: none; }
+  .tips-list li {
+    padding: 0.8rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.6rem;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Supplements */
+  .supp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+  .supp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+  }
+  .supp-name { font-weight: 600; font-size: 14px; margin-bottom: 0.3rem; }
+  .supp-reason { font-size: 13px; color: var(--muted); }
+
+  /* Milestones */
+  .milestone-list { list-style: none; }
+  .milestone-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 0.7rem;
+  }
+  .milestone-week {
+    background: rgba(74,222,128,0.1);
+    border: 1px solid rgba(74,222,128,0.2);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+  .milestone-note { font-size: 14px; }
+
+  /* Hydration */
+  .hydration-card {
+    background: var(--surface);
+    border: 1px solid rgba(34,211,238,0.2);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .hydration-num {
+    font-family: var(--font-head);
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--accent2);
+    line-height: 1;
+  }
+
+  /* Calorie ring */
+  .calorie-ring-wrap {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .ring-svg { flex-shrink: 0; }
+
+  /* Section titles */
+  .section-head {
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  /* Print / export */
+  .export-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    padding: 0.5rem 1.2rem;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+  }
+  .export-btn:hover { background: var(--surface3); }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.2rem; }
+    .form-card { padding: 1.5rem; }
+    .goal-grid { grid-template-columns: 1fr 1fr; }
+    .steps-card { flex-direction: column; gap: 1rem; }
+    .calorie-ring-wrap { flex-direction: column; }
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .fadeIn { animation: fadeIn 0.5s ease forwards; }
+
+  @media print {
+    nav, .hero, .form-wrap, .tabs, .export-btn { display: none !important; }
+    #results { display: block !important; max-width: 100%; }
+    .tab-content { display: block !important; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Nutri<span>Pulse</span></div>
+  <span class="badge-nav">AI-Powered</span>
+</nav>
+
+<div class="hero">
+  <h1>Your Personal <span class="hl">Health Intelligence</span><br>Engine</h1>
+  <p>Precision diet & fitness plans built from real datasets — personalized to your body and goals.</p>
+</div>
+
+<div class="form-wrap">
+  <div class="form-card">
+
+    <div class="form-section-title">Personal Metrics</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Age</label>
+        <input type="number" id="age" placeholder="e.g. 28" min="10" max="100">
+      </div>
+      <div class="field">
+        <label>Gender</label>
+        <select id="gender">
+          <option value="">Select</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Height (cm)</label>
+        <input type="number" id="height" placeholder="e.g. 175" min="100" max="250">
+      </div>
+      <div class="field">
+        <label>Weight (kg)</label>
+        <input type="number" id="weight" placeholder="e.g. 72" min="30" max="300">
+        <div class="bmi-live">
+          <span style="font-size:12px;color:var(--muted)">Live BMI:</span>
+          <span class="bmi-badge" id="bmi-live-badge">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section-title">Your Goal</div>
+    <div class="goal-grid">
+      <div class="goal-card" data-goal="weight loss" onclick="selectGoal(this)">
+        <div class="icon">🔥</div>
+        <div class="goal-label">Weight Loss</div>
+        <div class="goal-sub">Burn fat, preserve muscle</div>
+      </div>
+      <div class="goal-card" data-goal="maintenance" onclick="selectGoal(this)">
+        <div class="icon">⚖️</div>
+        <div class="goal-label">Maintenance</div>
+        <div class="goal-sub">Stay fit, balanced life</div>
+      </div>
+      <div class="goal-card" data-goal="weight gain" onclick="selectGoal(this)">
+        <div class="icon">💪</div>
+        <div class="goal-label">Muscle Gain</div>
+        <div class="goal-sub">Build mass, gain strength</div>
+      </div>
+    </div>
+
+    <div class="form-section-title">Activity & Lifestyle</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Activity Level</label>
+        <select id="activity">
+          <option value="sedentary">Sedentary (desk job, little movement)</option>
+          <option value="lightly active">Lightly Active (1–3 days/week)</option>
+          <option value="moderately active" selected>Moderately Active (3–5 days/week)</option>
+          <option value="very active">Very Active (6–7 days/week)</option>
+          <option value="extremely active">Extremely Active (athlete/physical job)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="slider-row">
+      <span class="slider-label">Sleep hours</span>
+      <input type="range" id="sleep" min="4" max="12" step="0.5" value="7">
+      <span class="slider-val" id="sleep-val">7 hrs</span>
+    </div>
+    <div class="slider-row">
+      <span class="slider-label">Stress level</span>
+      <input type="range" id="stress" min="1" max="5" step="1" value="3">
+      <span class="slider-val" id="stress-val">3 / 5</span>
+    </div>
+
+    <div class="form-section-title" style="margin-top:1.5rem">Health Conditions <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></div>
+    <div class="condition-grid">
+      <label class="cond-pill" onclick="toggleCond(this,'diabetes')">
+        <input type="checkbox" value="diabetes"> 🩸 Diabetes
+      </label>
+      <label class="cond-pill" onclick="toggleCond(this,'hypertension')">
+        <input type="checkbox" value="hypertension"> 💊 Hypertension
+      </label>
+      <label class="cond-pill" onclick="toggleCond(this,'high cholesterol')">
+        <input type="checkbox" value="high cholesterol"> 🫀 High Cholesterol
+      </label>
+      <label class="cond-pill" onclick="toggleCond(this,'heart disease')">
+        <input type="checkbox" value="heart disease"> ❤️ Heart Disease
+      </label>
+      <label class="cond-pill" onclick="toggleCond(this,'arthritis')">
+        <input type="checkbox" value="arthritis"> 🦴 Arthritis
+      </label>
+      <label class="cond-pill" onclick="toggleCond(this,'asthma')">
+        <input type="checkbox" value="asthma"> 🌬️ Asthma
+      </label>
+    </div>
+
+    <button class="btn-submit" id="submit-btn" onclick="submitForm()">
+      <span class="spinner" id="spinner"></span>
+      <span id="btn-text">Generate My Plan →</span>
+    </button>
+    <div class="error-msg" id="error-msg"></div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results">
+  <div class="results-header">
+    <h2>Your Personalized Plan</h2>
+    <div style="display:flex;gap:0.8rem;align-items:center">
+      <button class="export-btn" onclick="window.print()">🖨 Print Report</button>
+      <span class="score-badge" id="plan-badge">Plan Ready ✓</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('overview')">📊 Overview</button>
+    <button class="tab-btn" onclick="switchTab('diet')">🥗 Diet Plan</button>
+    <button class="tab-btn" onclick="switchTab('fitness')">🏋️ Fitness</button>
+    <button class="tab-btn" onclick="switchTab('lifestyle')">🌙 Lifestyle</button>
+    <button class="tab-btn" onclick="switchTab('progress')">🎯 Progress</button>
+  </div>
+
+  <!-- TAB: OVERVIEW -->
+  <div id="tab-overview" class="tab-content active">
+    <div class="metrics-grid" id="metrics-grid"></div>
+    <div class="macro-section" id="macro-section"></div>
+    <div class="hydration-card" id="hydration-card"></div>
+  </div>
+
+  <!-- TAB: DIET -->
+  <div id="tab-diet" class="tab-content">
+    <p class="section-head">Recommended Foods</p>
+    <div class="food-grid" id="food-grid"></div>
+    <p class="section-head">Daily Meal Plan</p>
+    <div class="meal-plan-grid" id="meal-grid"></div>
+  </div>
+
+  <!-- TAB: FITNESS -->
+  <div id="tab-fitness" class="tab-content">
+    <div class="steps-card" id="steps-card"></div>
+    <p class="section-head">Recommended Exercises</p>
+    <div class="workout-grid" id="workout-grid"></div>
+    <p class="section-head">Weekly Schedule</p>
+    <div class="weekly-grid" id="weekly-grid"></div>
+  </div>
+
+  <!-- TAB: LIFESTYLE -->
+  <div id="tab-lifestyle" class="tab-content">
+    <div class="lifestyle-grid" id="lifestyle-metrics"></div>
+    <p class="section-head">Tips for You</p>
+    <ul class="tips-list" id="tips-list"></ul>
+    <p class="section-head" style="margin-top:1.5rem">Supplement Suggestions</p>
+    <div class="supp-grid" id="supp-grid"></div>
+  </div>
+
+  <!-- TAB: PROGRESS -->
+  <div id="tab-progress" class="tab-content">
+    <p class="section-head">Progress Milestones</p>
+    <ul class="milestone-list" id="milestone-list"></ul>
+  </div>
+</div>
+
+<script>
+let selectedGoal = '';
+
+function selectGoal(el) {
+  document.querySelectorAll('.goal-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedGoal = el.dataset.goal;
+}
+
+function toggleCond(el) {
+  el.classList.toggle('active');
+  el.querySelector('input').checked = !el.querySelector('input').checked;
+}
+
+// Live BMI
+['height','weight'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateBMI);
+});
+function updateBMI() {
+  const h = parseFloat(document.getElementById('height').value);
+  const w = parseFloat(document.getElementById('weight').value);
+  const badge = document.getElementById('bmi-live-badge');
+  if (h && w && h > 0) {
+    const bmi = (w / ((h/100)**2)).toFixed(1);
+    badge.textContent = `BMI ${bmi}`;
+    badge.style.display = 'inline';
+    if (bmi < 18.5) { badge.style.background='rgba(251,146,60,0.12)'; badge.style.color='var(--accent4)'; badge.style.borderColor='rgba(251,146,60,0.3)'; }
+    else if (bmi < 25) { badge.style.background='rgba(74,222,128,0.12)'; badge.style.color='var(--accent)'; badge.style.borderColor='rgba(74,222,128,0.3)'; }
+    else if (bmi < 30) { badge.style.background='rgba(251,146,60,0.12)'; badge.style.color='var(--accent4)'; badge.style.borderColor='rgba(251,146,60,0.3)'; }
+    else { badge.style.background='rgba(248,113,113,0.12)'; badge.style.color='var(--danger)'; badge.style.borderColor='rgba(248,113,113,0.3)'; }
+  }
+}
+
+// Sliders
+document.getElementById('sleep').addEventListener('input', function() {
+  document.getElementById('sleep-val').textContent = this.value + ' hrs';
+});
+document.getElementById('stress').addEventListener('input', function() {
+  document.getElementById('stress-val').textContent = this.value + ' / 5';
+});
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function getConditions() {
+  return [...document.querySelectorAll('.cond-pill input:checked')].map(c => c.value);
+}
+
+function showError(msg) {
+  const el = document.getElementById('error-msg');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+function clearError() {
+  document.getElementById('error-msg').style.display = 'none';
+}
+
+async function submitForm() {
+  clearError();
+  const age = document.getElementById('age').value;
+  const gender = document.getElementById('gender').value;
+  const height = document.getElementById('height').value;
+  const weight = document.getElementById('weight').value;
+  const activity = document.getElementById('activity').value;
+  const sleep = document.getElementById('sleep').value;
+  const stress = document.getElementById('stress').value;
+
+  if (!age || !gender || !height || !weight) return showError('Please fill in all personal metrics.');
+  if (!selectedGoal) return showError('Please select a goal.');
+
+  const btn = document.getElementById('submit-btn');
+  const spinner = document.getElementById('spinner');
+  const btnText = document.getElementById('btn-text');
+  btn.disabled = true;
+  spinner.style.display = 'inline-block';
+  btnText.textContent = 'Generating your plan...';
+
+  try {
+    const res = await fetch('/api/recommend', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        age: parseInt(age),
+        gender,
+        height_cm: parseFloat(height),
+        weight_kg: parseFloat(weight),
+        goal: selectedGoal,
+        activity_level: activity,
+        sleep_hours: parseFloat(sleep),
+        stress_level: parseInt(stress),
+        health_conditions: getConditions(),
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) return showError(data.error || 'Something went wrong.');
+    renderResults(data);
+  } catch (e) {
+    showError('Could not connect to server. Make sure Flask is running.');
+  } finally {
+    btn.disabled = false;
+    spinner.style.display = 'none';
+    btnText.textContent = 'Generate My Plan →';
+  }
+}
+
+function renderResults(data) {
+  const resultsEl = document.getElementById('results');
+  resultsEl.style.display = 'block';
+  resultsEl.classList.add('fadeIn');
+  resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const m = data.metrics;
+
+  // OVERVIEW TAB
+  document.getElementById('metrics-grid').innerHTML = `
+    <div class="metric-card accent">
+      <div class="m-label">BMI</div>
+      <div class="m-value">${m.bmi}</div>
+      <div class="m-sub">${m.bmi_category}</div>
+    </div>
+    <div class="metric-card orange">
+      <div class="m-label">Daily Target</div>
+      <div class="m-value">${m.target_calories.toLocaleString()}</div>
+      <div class="m-sub">kcal · ${m.calorie_rate}</div>
+    </div>
+    <div class="metric-card blue">
+      <div class="m-label">TDEE</div>
+      <div class="m-value">${m.tdee.toLocaleString()}</div>
+      <div class="m-sub">Total daily energy</div>
+    </div>
+    <div class="metric-card purple">
+      <div class="m-label">BMR</div>
+      <div class="m-value">${m.bmr.toLocaleString()}</div>
+      <div class="m-sub">Basal metabolic rate</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">Ideal Weight</div>
+      <div class="m-value" style="font-size:1.3rem">${m.ideal_weight_range.low_kg}–${m.ideal_weight_range.high_kg}</div>
+      <div class="m-sub">kg (BMI 18.5–24.9)</div>
+    </div>
+  `;
+
+  // Macro bars
+  const mac = data.macros;
+  const totalMacCal = mac.protein_g*4 + mac.fat_g*9 + mac.carbs_g*4;
+  const pp = Math.round(mac.protein_g*4/totalMacCal*100);
+  const fp = Math.round(mac.fat_g*9/totalMacCal*100);
+  const cp = Math.round(mac.carbs_g*4/totalMacCal*100);
+  document.getElementById('macro-section').innerHTML = `
+    <div class="macro-title">Macro Breakdown</div>
+    <div class="macro-bar-wrap">
+      <div class="macro-bar-label"><span>🥩 Protein</span><span>${mac.protein_g}g · ${pp}%</span></div>
+      <div class="macro-bar"><div class="macro-bar-fill bar-protein" style="width:${pp}%"></div></div>
+    </div>
+    <div class="macro-bar-wrap">
+      <div class="macro-bar-label"><span>🧈 Fat</span><span>${mac.fat_g}g · ${fp}%</span></div>
+      <div class="macro-bar"><div class="macro-bar-fill bar-fat" style="width:${fp}%"></div></div>
+    </div>
+    <div class="macro-bar-wrap">
+      <div class="macro-bar-label"><span>🌾 Carbs</span><span>${mac.carbs_g}g · ${cp}%</span></div>
+      <div class="macro-bar"><div class="macro-bar-fill bar-carbs" style="width:${cp}%"></div></div>
+    </div>
+  `;
+
+  // Hydration
+  const hyd = data.hydration;
+  document.getElementById('hydration-card').innerHTML = `
+    <div>
+      <div class="hydration-num">${hyd.daily_water_liters}L</div>
+    </div>
+    <div>
+      <div style="font-weight:600;margin-bottom:0.3rem">Daily Water Target</div>
+      <div style="font-size:14px;color:var(--muted)">${hyd.glasses_8oz} glasses of water (8 oz each)</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:0.3rem">Calculated from your body weight & activity level</div>
+    </div>
+  `;
+
+  // DIET TAB
+  const foods = data.diet.recommended_foods;
+  document.getElementById('food-grid').innerHTML = foods.map(f => `
+    <div class="food-card">
+      <div class="food-name">${f.name}</div>
+      <div class="food-measure">${f.measure}</div>
+      <div class="food-macros">
+        <span class="macro-pill pill-cal">${f.calories} kcal</span>
+        <span class="macro-pill pill-prot">P: ${f.protein}g</span>
+        <span class="macro-pill pill-carb">C: ${f.carbs}g</span>
+      </div>
+      <div class="food-cat">${f.category}</div>
+    </div>
+  `).join('');
+
+  const meal = data.diet.meal_plan;
+  const meals = [
+    { label: '🌅 Breakfast', key: 'breakfast' },
+    { label: '☀️ Snack AM', key: 'snack_am' },
+    { label: '🌤 Lunch', key: 'lunch' },
+    { label: '🌆 Snack PM', key: 'snack_pm' },
+    { label: '🌙 Dinner', key: 'dinner' },
+  ];
+  document.getElementById('meal-grid').innerHTML = meals.map(({label, key}) => `
+    <div class="meal-card">
+      <div class="meal-name">${label}</div>
+      ${(meal[key] || []).map(item => `<div class="meal-item">${item}</div>`).join('')}
+    </div>
+  `).join('');
+
+  // FITNESS TAB
+  const steps = data.fitness.steps;
+  document.getElementById('steps-card').innerHTML = `
+    <div>
+      <div class="steps-number">${steps.daily_steps_target.toLocaleString()}</div>
+    </div>
+    <div>
+      <div style="font-weight:600;margin-bottom:0.3rem">Daily Steps Target</div>
+      <div class="steps-desc">Dataset median: ${steps.dataset_median.toLocaleString()} steps<br>Active minutes target: ${steps.active_minutes_target} min/day</div>
+    </div>
+  `;
+
+  const workouts = data.fitness.workouts;
+  document.getElementById('workout-grid').innerHTML = workouts.map(w => `
+    <div class="workout-card">
+      <div class="w-name">${w.name}</div>
+      <div class="w-cat">${w.category}</div>
+      <div class="w-stats">
+        <span class="w-stat">MET <strong>${w.met}</strong></span>
+        <span class="w-stat"><strong>${w.duration_min}</strong> min</span>
+        <span class="w-stat"><strong>${w.calories_burned}</strong> kcal</span>
+      </div>
+    </div>
+  `).join('');
+
+  const schedule = data.fitness.weekly_schedule;
+  document.getElementById('weekly-grid').innerHTML = Object.entries(schedule).map(([day, activity]) => `
+    <div class="day-card">
+      <div class="day-name">${day.slice(0,3)}</div>
+      <div class="day-activity">${activity}</div>
+    </div>
+  `).join('');
+
+  // LIFESTYLE TAB
+  const ls = data.lifestyle;
+  document.getElementById('lifestyle-metrics').innerHTML = `
+    <div class="metric-card">
+      <div class="m-label">Sleep Quality</div>
+      <div class="m-value" style="font-size:1.3rem">${ls.sleep_quality}</div>
+      <div class="m-sub">Similar users avg stress: ${ls.similar_users_avg_stress}</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">Stress Level</div>
+      <div class="m-value" style="font-size:1.3rem">${ls.stress_category}</div>
+      <div class="m-sub">Peer WL balance: ${ls.similar_users_avg_wlb}</div>
+    </div>
+  `;
+  document.getElementById('tips-list').innerHTML = ls.tips.map(tip =>
+    `<li>${tip}</li>`
+  ).join('');
+
+  const supps = data.supplements;
+  document.getElementById('supp-grid').innerHTML = supps.map(s => `
+    <div class="supp-card">
+      <div class="supp-name">${s.name}</div>
+      <div class="supp-reason">${s.reason}</div>
+    </div>
+  `).join('');
+
+  // PROGRESS TAB
+  const milestones = data.milestones;
+  document.getElementById('milestone-list').innerHTML = milestones.map(ms => `
+    <li class="milestone-item">
+      <span class="milestone-week">Week ${ms.week || '—'}</span>
+      <span class="milestone-note">${ms.note}</span>
+    </li>
+  `).join('');
+
+  // Switch to overview tab
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-overview').classList.add('active');
+  document.querySelectorAll('.tab-btn')[0].classList.add('active');
+}
+</script>
+</body>
+</html>
